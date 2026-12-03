@@ -370,6 +370,11 @@ See [docs/SECURITY.md](docs/SECURITY.md) and [SECURITY.md](SECURITY.md).
 - [Cron Jobs](docs/CRON-JOBS.md)
 - [Deployment](docs/DEPLOYMENT.md)
 
+## Articles
+
+- [Kronos Agent OS: a self-hosted runtime for durable AI agents](https://futurecraft.pro/blog/kronos-agent-os-open-source/): How Kronos Agent OS works: durable agents, memory, skills, and MCP tools.
+- In Russian: [Kronos Agent OS: self-hosted runtime для AI-агентов](https://futurecraft.pro/ru/blog/kronos-agent-os-open-source/)
+
 ## License
 
 MIT
