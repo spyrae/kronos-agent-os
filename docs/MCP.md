@@ -33,6 +33,16 @@ server instead of crashing the runtime.
 The filesystem MCP server is only added when the configured workspace path
 exists.
 
+One static server is remote rather than spawned locally: [Floo](https://getfloo.com/docs/guides/mcp),
+a platform for building and running production web apps with an agent
+(hosting, Postgres, auth, scheduled jobs, and storage, managed through MCP).
+When `FLOO_KEY` is set in the environment, the runtime connects to
+`https://api.getfloo.com/mcp` over streamable HTTP with the key as a bearer
+token, giving agents Floo's deploy and app-management tools. Without the key
+the server is skipped, like the other credential-gated servers. Note that
+these tools can deploy and mutate apps on an external service, so treat Floo
+like the other high-risk capabilities below and keep tool approvals on.
+
 Discovery path:
 
 1. `kronos/tools/manager.py` builds configured static MCP connections.
@@ -177,7 +187,7 @@ error message costs nothing.
 The same probe runs daily as the `mcp-smoke` cron job and **only speaks when
 something changes** — see [ACQUISITION.md](ACQUISITION.md#checking-that-it-still-works)
 for why silence is the design. It is the heaviest of the three capability
-checks: eleven servers started one at a time, about forty seconds, each bounded
+checks: twelve servers started one at a time, about forty seconds, each bounded
 by a timeout so one that never answers cannot stall the job. Startup keeps no
 such timeout — giving up on a slow-but-working server at boot would cost tools
 for the whole session, which is a different decision from bounding a daily probe.

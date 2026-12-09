@@ -76,6 +76,7 @@ def test_known_servers_matches_what_the_builder_can_produce(monkeypatch, tmp_pat
     monkeypatch.setattr(settings, "agent_name", "kronos")
     monkeypatch.setattr(settings, "workspace_path", str(tmp_path))
     monkeypatch.setenv("GOOGLE_WORKSPACE_MCP_AGENT", "kronos")
+    monkeypatch.setenv("FLOO_KEY", "x")
 
     assert set(build_mcp_config()) == set(KNOWN_SERVERS)
 

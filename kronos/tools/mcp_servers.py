@@ -1,6 +1,7 @@
 """MCP server configuration — migrated from Kronos I mcporter.json.
 
-Each server runs via stdio transport through langchain-mcp-adapters.
+Servers run via stdio transport through langchain-mcp-adapters, except
+`floo`, which is a remote server reached over streamable HTTP.
 Servers are started lazily and managed by MultiServerMCPClient.
 """
 
@@ -59,6 +60,7 @@ KNOWN_SERVERS = (
     "markitdown",
     "yahoo-finance",
     "filesystem",
+    "floo",
 )
 
 
@@ -182,6 +184,23 @@ def build_mcp_config() -> dict:
         }
     else:
         log.warning("Skipping filesystem: workspace path %s not found", workspace_path)
+
+    # --- Apps (remote) ---
+
+    # Floo is the one remote server here: nothing is spawned locally, the
+    # client connects to Floo's hosted MCP endpoint over streamable HTTP and
+    # authenticates with the user's Floo API key as a bearer token. The key
+    # is read from the environment rather than settings because Floo's own
+    # docs and tooling name the variable FLOO_KEY.
+    floo_key = os.environ.get("FLOO_KEY", "").strip()
+    if floo_key:
+        servers["floo"] = {
+            "transport": "streamable_http",
+            "url": "https://api.getfloo.com/mcp",
+            "headers": {"Authorization": f"Bearer {floo_key}"},
+        }
+    else:
+        log.debug("Skipping floo: FLOO_KEY not set")
 
     log.info("MCP servers configured: %s", list(servers.keys()))
     return servers
