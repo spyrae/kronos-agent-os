@@ -21,7 +21,7 @@ from ..state import ASOState
 log = logging.getLogger("aso.nodes.review")
 
 WEBHOOK_URL = os.environ.get("WEBHOOK_URL", "http://127.0.0.1:8788/webhook")
-WEBHOOK_SECRET = os.environ.get("WEBHOOK_SECRET", "kronos-cron-2026")
+WEBHOOK_SECRET = os.environ.get("WEBHOOK_SECRET", "")
 
 
 def _send_telegram(text: str) -> None:
