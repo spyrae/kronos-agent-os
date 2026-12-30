@@ -4,6 +4,15 @@ All notable changes to Kronos Agent OS are documented here.
 
 ## [Unreleased]
 
+### Security
+
+- **The ASO nodes shipped a hardcoded webhook secret** — `aso/nodes/notify.py` and
+  `aso/nodes/review.py` fell back to a built-in value when `WEBHOOK_SECRET` was
+  unset, and that value is public in the git history and in the published packages.
+  The fallback is gone: with no secret configured the bridge answers 401 and the node
+  logs the failed delivery. If your `WEBHOOK_SECRET` equals the old fallback, replace
+  it — it opens `/webhook` and `/history`.
+
 ### Fixed
 
 - **Alerts and daily reports vanished into a closed Telegram topic, silently** —
