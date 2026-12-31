@@ -12,6 +12,7 @@ succeeds we resume using it.
 
 import json
 import logging
+import os
 import time
 import urllib.error
 import urllib.parse
@@ -73,6 +74,11 @@ def search(query: str, count: int = 10, freshness: str = "pd") -> list[SearchRes
     Returns:
         List of SearchResult.
     """
+    if os.environ.get("KAOS_WEB_SEARCH_PROVIDER", "").strip().lower() == "keenable":
+        from kronos.tools import keenable
+
+        return [SearchResult(**r) for r in keenable.search(query, count=count, freshness=freshness)]
+
     # If Brave was recently marked as quota-exhausted, skip it entirely.
     global _brave_unavailable_until
     now_mono = time.monotonic()

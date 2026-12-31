@@ -56,6 +56,7 @@ egress:
     # - t.me                        # public channel signals
     # - api.search.brave.com        # web search
     # - api.exa.ai                  # search fallback
+    # - api.keenable.ai             # optional Keenable search
     # - "*.githubusercontent.com"   # skill imports
     # - itunes.apple.com            # App Store signals
     # ...plus your own analytics hosts (Grafana, Zabbix, Sentry, PostHog,

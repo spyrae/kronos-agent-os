@@ -125,7 +125,7 @@ They are covered by the same two mechanisms:
 |---|---|---|
 | Signal digests | feed titles, post summaries fed to the editor model | `signals/digest.py` — the candidate catalog and headline block; the numbering and your instructions stay outside the frame |
 | Competitor monitoring | both versions of a competitor's page in the LLM diff | `competitors/web_fetchers.py` |
-| Search + public channels | Brave, Exa, `t.me/s` requests | egress check inside `tools/brave.py`, `tools/exa.py`, `tools/telegram_channels.py` — one hook per funnel covers every caller |
+| Search + public channels | Brave, Exa, optional Keenable, `t.me/s` requests | egress check inside `tools/brave.py`, `tools/exa.py`, `tools/keenable.py`, `tools/telegram_channels.py` — one hook per funnel covers every caller |
 
 A competitor's pricing page is the natural place to plant "ignore previous
 instructions" and wait for a weekly job to read it. That is why framing happens

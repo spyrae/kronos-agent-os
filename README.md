@@ -182,6 +182,12 @@ ALLOWED_USERS=123456789       # comma-separated Telegram user IDs
 ALLOW_ALL_USERS=false         # keep false unless this is a private/trusted account
 ```
 
+Optional web search provider: set `KAOS_WEB_SEARCH_PROVIDER=keenable` to route
+`kronos.tools.brave.search` to [Keenable](https://docs.keenable.ai/api-reference/search).
+Set `KEENABLE_API_KEY` to use an API key, or leave it empty to use the public
+endpoint. If your egress policy uses an allowlist, allow `api.keenable.ai`.
+Without this setting, web search keeps using Brave with the existing Exa fallback.
+
 Public-safe capability gates:
 
 ```bash
